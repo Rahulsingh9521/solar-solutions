@@ -1,6 +1,7 @@
 import { Link } from "wouter";
-import { Sun, Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { Sun, Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin, CreditCard, FileText } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import logo from "@/asset/logo.png";
 
 export function Footer() {
   return (
@@ -10,18 +11,10 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
-              <div className="bg-primary p-2 rounded-lg">
-                <Sun className="h-6 w-6 text-white" />
-              </div>
-              <span className="text-xl font-bold font-display">{siteConfig.name}</span>
+              <img src={logo} alt="Logo" className="h-16 md:h-28" />
             </div>
-            <p className="text-blue-100 text-sm leading-relaxed">
-              {siteConfig.description}
-            </p>
             <div className="flex space-x-4 pt-2">
               {[
-                { icon: Facebook, href: siteConfig.contact.social.facebook },
-                { icon: Twitter, href: siteConfig.contact.social.twitter },
                 { icon: Instagram, href: siteConfig.contact.social.instagram },
                 { icon: Linkedin, href: siteConfig.contact.social.linkedin }
               ].map((social, i) => (
@@ -53,7 +46,7 @@ export function Footer() {
           </div>
 
           {/* Services */}
-          <div>
+          {/* <div>
             <h3 className="text-lg font-bold font-display mb-6">Our Services</h3>
             <ul className="space-y-3">
               {[
@@ -69,7 +62,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </div> */}
 
           {/* Contact */}
           <div>
@@ -84,11 +77,16 @@ export function Footer() {
               </li>
               <li className="flex items-center space-x-3">
                 <Phone className="h-5 w-5 text-primary" />
-                <span className="text-blue-100 text-sm">{siteConfig.contact.phone}</span>
+                <span className="text-blue-100 text-sm">{siteConfig.contact.phone},</span>
+                <span className="text-blue-100 text-sm">{siteConfig.contact.phone2}</span>
               </li>
               <li className="flex items-center space-x-3">
                 <Mail className="h-5 w-5 text-primary" />
                 <span className="text-blue-100 text-sm">{siteConfig.contact.email}</span>
+              </li>
+              <li className="flex items-center space-x-3">
+                <FileText className="h-5 w-5 text-primary" />
+                <span className="text-blue-100 text-sm">GST: {siteConfig.gst}</span>
               </li>
             </ul>
           </div>

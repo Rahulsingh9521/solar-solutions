@@ -4,6 +4,7 @@ import { Menu, X, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
+import logo from "@/asset/logo.png";
 import { useAuth } from "@/hooks/use-auth";
 import { useAppSelector } from "@/store/hooks";
 import {
@@ -42,7 +43,6 @@ export function Navbar({ variant = "default" }: NavbarProps) {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
-    { name: "Projects", href: "/projects" },
     { name: "Calculator", href: "/calculator" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
@@ -63,15 +63,7 @@ export function Navbar({ variant = "default" }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           <Link href="/" className="flex items-center space-x-2 group">
-            <div className="bg-primary p-2 rounded-lg group-hover:bg-primary/90 transition-colors">
-              <Sun className="h-6 w-6 text-white" />
-            </div>
-            <span className={cn(
-              "text-xl font-bold font-display tracking-tight",
-              useDarkText ? "text-secondary" : "text-white mix-blend-difference"
-            )}>
-              {siteConfig.name.substring(0, 8)}<span className="text-primary">{siteConfig.name.substring(8)}</span>
-            </span>
+            <img src={logo} alt="Logo" className="h-16 md:h-28" />
           </Link>
 
           {/* Desktop Menu */}
@@ -82,8 +74,8 @@ export function Navbar({ variant = "default" }: NavbarProps) {
                 href={link.href}
                 className={cn(
                   "text-sm font-medium transition-colors hover:text-primary",
-                  location === link.href 
-                    ? "text-primary font-semibold" 
+                  location === link.href
+                    ? "text-primary font-semibold"
                     : useDarkText ? "text-foreground/80" : "text-white/90 hover:text-white"
                 )}
               >
@@ -92,7 +84,7 @@ export function Navbar({ variant = "default" }: NavbarProps) {
             ))}
 
 
-            {user ? (
+            {/* {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="relative h-8 w-8 rounded-full">
@@ -141,7 +133,7 @@ export function Navbar({ variant = "default" }: NavbarProps) {
                    Login / Sign Up
                 </Button>
               </div>
-            )}
+            )} */}
           </div>
 
           {/* Mobile Menu Button */}
@@ -176,7 +168,7 @@ export function Navbar({ variant = "default" }: NavbarProps) {
                 {link.name}
               </Link>
             ))}
-            <div className="pt-4 space-y-3">
+            {/* <div className="pt-4 space-y-3">
               {user ? (
                  <>
                   {user.role === 'admin' && (
@@ -217,13 +209,13 @@ export function Navbar({ variant = "default" }: NavbarProps) {
                   </div>
                 </>
               )}
-            </div>
+            </div> */}
           </div>
         </div>
       )}
-      <AuthModal 
-        open={isAuthModalOpen} 
-        onOpenChange={setIsAuthModalOpen} 
+      <AuthModal
+        open={isAuthModalOpen}
+        onOpenChange={setIsAuthModalOpen}
         defaultTab={authModalTab}
       />
     </nav>
