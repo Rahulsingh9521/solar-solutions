@@ -11,7 +11,7 @@ import { useState } from "react";
 export default function AdminContact() {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
-  
+
   // Initialize with current config values
   const [formData, setFormData] = useState({
     phone: siteConfig.contact.phone,
@@ -19,8 +19,6 @@ export default function AdminContact() {
     addressLine1: siteConfig.contact.address.line1,
     addressLine2: siteConfig.contact.address.line2,
     mapUrl: siteConfig.contact.address.mapEmbedUrl,
-    facebook: siteConfig.contact.social.facebook,
-    twitter: siteConfig.contact.social.twitter,
     instagram: siteConfig.contact.social.instagram,
     linkedin: siteConfig.contact.social.linkedin,
   });
@@ -88,14 +86,6 @@ export default function AdminContact() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="facebook">Facebook</Label>
-              <Input id="facebook" name="facebook" value={formData.facebook} onChange={handleChange} />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="twitter">Twitter / X</Label>
-              <Input id="twitter" name="twitter" value={formData.twitter} onChange={handleChange} />
-            </div>
-            <div className="space-y-2">
               <Label htmlFor="instagram">Instagram</Label>
               <Input id="instagram" name="instagram" value={formData.instagram} onChange={handleChange} />
             </div>
@@ -114,11 +104,11 @@ export default function AdminContact() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="mapUrl">Embed URL</Label>
-              <Textarea 
-                id="mapUrl" 
-                name="mapUrl" 
-                value={formData.mapUrl} 
-                onChange={handleChange} 
+              <Textarea
+                id="mapUrl"
+                name="mapUrl"
+                value={formData.mapUrl}
+                onChange={handleChange}
                 className="font-mono text-sm min-h-[100px]"
               />
               <p className="text-xs text-muted-foreground">Paste the 'src' value from the Google Maps embed code.</p>
